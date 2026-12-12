@@ -14,16 +14,12 @@ export function usePreferenceSettings() {
   // "system" until mounted: the screen is server-rendered (`client:load`), and
   // the stored choice is only readable in the browser.
   const [theme, setTheme] = useState<ThemePreference>("system");
-  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     setTheme(readThemePreference());
     void loadPreferences().then((stored) => {
       setPrefs(stored);
       if (stored.theme) setTheme(stored.theme);
-      // An empty result is indistinguishable from "nothing saved yet", so this
-      // is not treated as an error — the panel keeps working off localStorage.
-      setUnavailable(Object.keys(stored).length === 0);
     });
   }, []);
 
@@ -42,7 +38,7 @@ export function usePreferenceSettings() {
     else toast.danger(describeFailure(res, `${action} fehlgeschlagen`));
   }
 
-  return { prefs, theme, unavailable, pickTheme, persist };
+  return { prefs, theme, pickTheme, persist };
 }
 
 export type PreferenceSettings = ReturnType<typeof usePreferenceSettings>;
@@ -56,16 +52,10 @@ const THEME_OPTIONS: ReadonlyArray<{ value: ThemePreference; label: string; hint
 const hintStyle = { color: "var(--color-muted)" };
 
 export function AppearancePanel({ settings }: { settings: PreferenceSettings }) {
-  const { prefs, theme, unavailable, pickTheme, persist } = settings;
+  const { prefs, theme, pickTheme, persist } = settings;
   return (
     <div className="tds-card" style={{ padding: "1.25rem" }}>
-      {unavailable && (
-        <p className="tds-alert" role="status">
-          Einstellungen werden derzeit nur auf diesem Gerät gespeichert.
-        </p>
-      )}
-
-      <fieldset className="flex flex-col gap-2" style={{ marginTop: "0.75rem" }}>
+      <fieldset className="flex flex-col gap-2">
         <legend className="text-sm font-medium">Erscheinungsbild</legend>
         {THEME_OPTIONS.map((option) => (
           <label key={option.value} className="tds-list__row" style={{ gap: "0.625rem" }}>
