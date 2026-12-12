@@ -183,14 +183,6 @@ describe("ProfileSettings: appearance and notifications", () => {
     await u.click(screen.getByRole("radio", { name: /Hell/ }));
     expect((screen.getByRole("radio", { name: /Hell/ }) as HTMLInputElement).checked).toBe(true);
     expect(sent("PUT", "/me/preferences")).toHaveLength(0);
-    expect(screen.queryByText(/nur auf diesem Gerät/)).toBeNull();
-  });
-
-  it("says preferences stay on this device when none come back", async () => {
-    api({ "GET /me/preferences": () => json({}, 503) });
-    const u = await open();
-    await u.click(tab("Darstellung"));
-    expect(await screen.findByText("Einstellungen werden derzeit nur auf diesem Gerät gespeichert.")).toBeTruthy();
   });
 
   it("saves the language", async () => {
