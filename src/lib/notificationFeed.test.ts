@@ -49,7 +49,7 @@ const ITEM = {
   message: "Neue Kontaktanfrage: Max Mustermann",
   href: "/kontakt?id=42",
   variant: "info" as const,
-  created_at: "2026-08-12T10:00:00+00:00",
+  created_at: "2026-08-12 10:00:00",
 };
 
 /** Pretend the tab is hidden/visible and fire the event the browser would. */
@@ -129,10 +129,18 @@ describe("announcing", () => {
     expect(toasts).toHaveLength(1);
     expect(toasts[0]).toMatchObject({
       variant: "info",
-      message: "Neue Kontaktanfrage: Max Mustermann",
+      message: "Neue Kontaktanfrage: Max Mustermann, 12.08.2026, 10:00",
       key: "contact-tickets:42",
       href: "/kontakt?id=42",
     });
+  });
+
+  it.each([undefined, "gestern"])("shows the message alone when created_at is %s", async (created_at) => {
+    frontendFetch.mockResolvedValue(ok({ cursor: "43", items: [{ ...ITEM, created_at }] }));
+    stop = initNotificationFeed({ target: "admin" });
+    await settle();
+
+    expect(toasts[0]!.message).toBe("Neue Kontaktanfrage: Max Mustermann");
   });
 
   it("re-broadcasts the item so an open list can refresh itself", async () => {

@@ -30,6 +30,7 @@ event so an open list can refresh.
 
 - **Polling**, because PHP-FPM on Plesk allows no SSE or WebSockets. **One poller for all modules.**
 - **The cursor is opaque, in `sessionStorage`, per target** (survives a hard reload; not shared across tabs).
+- **The toast ends with the event's date and time** (`created_at`); an item without one shows its message only.
 - **The first call announces nothing.**
 - **401/403 stops the poller**; **transport failures are never toasted** (exponential backoff to 5 min);
   **hidden tabs don't poll** and poll immediately on becoming visible.
