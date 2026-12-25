@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
+
 import { describe, expect, it } from "vitest";
 
-import { groupLabel, hueForKey, normaliseGroup, widgetIcon } from "./panelHues";
+import { WIDGET_ICONS, groupLabel, hueForKey, normaliseGroup, widgetIcon } from "./panelHues";
 
 /**
  * The nav's colour-coding and the dashboard's per-widget hue both flow through
@@ -105,6 +107,15 @@ describe("widgetIcon", () => {
   it("maps the known widget ids", () => {
     expect(widgetIcon("time-week")).toBe("clock");
     expect(widgetIcon("messages-unread")).toBe("message-square");
+  });
+
+  it("only names glyphs the icon set draws", () => {
+    // An icon missing from Icon.astro renders as an empty square: the shop's
+    // and the cards' tiles shipped that way.
+    const icons = readFileSync(new URL("../components/Icon.astro", import.meta.url), "utf8");
+    for (const icon of new Set(Object.values(WIDGET_ICONS))) {
+      expect(icons, icon).toMatch(new RegExp(`^  "?${icon}"?:`, "m"));
+    }
   });
 
   it("falls back to the square glyph, never to nothing", () => {

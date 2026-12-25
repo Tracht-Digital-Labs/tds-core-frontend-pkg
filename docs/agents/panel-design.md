@@ -2,7 +2,7 @@
 
 This host is tds-shared's **`panel` surface**. `Layout.astro` sets `<html data-surface="panel" data-frontend=…>`,
 and `styles/global.css` imports `base.css` → `primitives.css` → `app.css` → `surfaces/panel.css`. The surface
-owns geometry (8 px buttons and cards, 0.75rem chips, soft resting elevation lifting on hover). **Don't
+owns geometry (8 px buttons and cards, 0.75rem chips) and a soft elevation scale; nothing lifts on hover. **Don't
 hand-author a radius or colour and don't re-declare a shared class**; set a token in `surfaces/panel.css`.
 
 ## Shell elements
@@ -11,15 +11,16 @@ hand-author a radius or colour and don't re-declare a shared class**; set a toke
 |---|---|---|
 | Mobile top bar (below `lg`) | `.lg:hidden` header | Wordmark, `ThemeToggle`, compact `UserMenu`, drawer trigger |
 | Desktop top bar (`lg`+) | `.panel-topbar` | `ThemeToggle` + `UserMenu`, right-aligned, in a column wrapper with `<main>` |
-| Desktop rail | `.portal-sidebar` | Gradient dark panel in both themes; re-maps ink/muted/line/soft/card + `--nav-hue` inside |
+| Desktop rail | `.portal-sidebar` | Sticky at viewport height, scrolls its own list. Gradient dark panel in both themes; re-maps ink/muted/line/soft/card + `--nav-hue` inside |
 | Rail head / foot | `.sidebar-head` / `.sidebar-foot` | Wordmark + collapse toggle / target label |
 | Mobile drawer | `.nav-drawer` / `-backdrop` / `-panel` | Same surface and remap as the rail |
 | Nav row | `.nav-item` + `__icon` / `__label` | Hue from the section's `--nav-hue` |
 | Active nav | `.nav-item--active` + `aria-current="page"` | Resolved from `Astro.url.pathname` |
-| Page canvas | `.panel-main` | Accent-tinted warm canvas with two soft brand fields; `lg:px-10` matches `.panel-topbar`'s inline padding |
-| Page head accent | `.tds-page__head::before` | Three-part brand bar starting with `--tds-panel-accent` |
+| Page canvas | `.panel-main` | One flat, accent-tinted warm canvas; `lg:px-10` matches `.panel-topbar`'s inline padding |
+| Page head accent | `.tds-page__eyebrow` | The kicker in `--tds-panel-accent` |
 | Dashboard | `.tds-page` around head + `.dashboard-grid` | Same head-to-content gap as every other page |
-| Widget slot | `.widget-slot` + `__icon` | Carries `--tds-widget-hue` |
+| Widget slot | `.widget-slot` + `__icon` | Carries `--tds-widget-hue`, shown by the icon only |
+| Icon button | `.btn .btn-ghost .tds-icon-btn` | Glyph only, needs an `aria-label` |
 
 ## Colour assignment (`lib/panelHues.ts`)
 

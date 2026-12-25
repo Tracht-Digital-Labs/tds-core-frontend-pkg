@@ -86,7 +86,7 @@ const HUES: Record<string, string> = {
  * (`NavEntry.icon`); widgets have no such field, so they are mapped here by
  * id and fall back to the `square` glyph.
  */
-const WIDGET_ICONS: Record<string, string> = {
+export const WIDGET_ICONS: Record<string, string> = {
   "tickets-open": "life-buoy",
   "contact-new": "inbox",
   "live-chat-open": "message-circle",
@@ -101,6 +101,13 @@ const WIDGET_ICONS: Record<string, string> = {
   "messages-unread": "message-square",
   "tools-status": "wrench",
   "analytics-visits": "chart-line",
+  "website-cms-sites": "layout",
+  "shop-summary": "shopping-bag",
+  "shop-sync": "refresh-cw",
+  "shop-picks": "shopping-bag",
+  "cards-widget": "id-card",
+  "freelancer-pool-new": "users",
+  "opensource-widget": "package",
 };
 
 /**
