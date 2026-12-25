@@ -18,6 +18,7 @@
  * alternative — a poller per extension island — would mean thirteen timers on
  * every page.
  */
+import { formatDateTime } from "@tracht-digital-labs/tds-shared/format";
 import { toast } from "@tracht-digital-labs/tds-shared/toast";
 import { API_BASE, frontendFetch } from "./auth";
 
@@ -75,6 +76,12 @@ const isItem = (value: unknown): value is NotificationItem =>
   typeof (value as NotificationItem).id === "string" &&
   typeof (value as NotificationItem).message === "string";
 
+/** The toast text: the event plus when it happened, if the module says so. */
+const toastText = ({ message, created_at }: NotificationItem): string => {
+  const time = formatDateTime(created_at, { fallback: "" });
+  return time === "" ? message : `${message}, ${time}`;
+};
+
 export interface NotificationFeedOptions {
   /** Distinguishes the admin and customer cursors in one browser profile. */
   target?: string;
@@ -105,7 +112,7 @@ export function initNotificationFeed(options: NotificationFeedOptions = {}): () 
     // `key` is the item id, so the toast host counts a repeat up instead of
     // stacking a second copy of the same event.
     const raise = toast[item.variant ?? "info"] ?? toast.info;
-    raise(item.message, { key: item.id, href: item.href });
+    raise(toastText(item), { key: item.id, href: item.href });
     window.dispatchEvent(new CustomEvent(NOTIFICATION_EVENT, { detail: item }));
   };
 
