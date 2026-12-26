@@ -51,7 +51,7 @@ import { widgets } from "virtual:frontend-widgets";
                 </span>
                 <button
                   type="button"
-                  class="btn btn-ghost widget-slot__move"
+                  class="btn btn-ghost tds-icon-btn widget-slot__move"
                   data-widget-move="up"
                   aria-label={`${title} nach vorne schieben`}
                 >
@@ -59,7 +59,7 @@ import { widgets } from "virtual:frontend-widgets";
                 </button>
                 <button
                   type="button"
-                  class="btn btn-ghost widget-slot__move"
+                  class="btn btn-ghost tds-icon-btn widget-slot__move"
                   data-widget-move="down"
                   aria-label={`${title} nach hinten schieben`}
                 >
@@ -87,12 +87,13 @@ import { widgets } from "virtual:frontend-widgets";
        `.dashboard-toolbar` are gone, replaced by the shared `.tds-page__head`
        and `.tds-toolbar` primitives. -->
   <style is:inline>
-    .widget-slot__controls { display: none; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .widget-slot__controls { display: none; align-items: center; gap: 0.125rem; margin-bottom: 0.25rem; }
     .dashboard-grid.is-editing .widget-slot__controls { display: flex; }
     .dashboard-grid.is-editing .widget-slot {
-      outline: 1px dashed color-mix(in srgb, var(--color-primary, #050f68) 40%, transparent);
-      outline-offset: 4px; border-radius: 0.5rem;
+      outline: 1px dashed color-mix(in srgb, var(--color-ink, #1a1a17) 30%, transparent);
+      outline-offset: 5px; border-radius: 0.5rem; transition: none;
     }
+    .dashboard-grid.is-editing { gap: 1.5rem; }
     .dashboard-grid.is-editing .widget-slot.is-hidden { opacity: 0.45; }
     .dashboard-grid.is-editing .widget-slot.is-dragging { opacity: 0.5; }
     .widget-slot.is-hidden { display: none; }
@@ -102,12 +103,11 @@ import { widgets } from "virtual:frontend-widgets";
     .widget-slot[hidden] { display: none !important; }
     .dashboard-grid.is-editing .widget-slot.is-hidden { display: block; }
     .widget-slot__handle { cursor: grab; user-select: none; font-size: 1.1rem; line-height: 1; }
-    .widget-slot__toggle { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; }
+    .widget-slot__toggle { display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 0.25rem; font-size: 0.8125rem; }
     /* The drag handle is the mouse affordance and nothing else — HTML5 drag
        and drop does not exist on a touch screen, and it is unreachable by
        keyboard either way. These two buttons are the real control; the drag
        stays because it is the faster gesture where it works. */
-    .widget-slot__move { padding: 0.25rem 0.4rem; }
     @media (pointer: coarse) { .widget-slot__handle { display: none; } }
     /* The hue icon is absolutely positioned to the SLOT's top-right (the
        .tds-widget markup belongs to each extension and is not touched), so

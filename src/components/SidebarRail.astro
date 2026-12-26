@@ -3,7 +3,8 @@
  * The desktop rail (`lg` and up). `.portal-sidebar` is the fixed deep-navy
  * panel from tds-shared's app.css: it re-maps --color-ink/-muted/-line/-soft/
  * -card and --nav-hue within the panel, so every child reads light in BOTH
- * themes. The collapse toggle is wired by lib/sidebarCollapse.ts.
+ * themes. It sticks at viewport height and scrolls its own list, so the
+ * navigation stays reachable on a long page. The collapse toggle is wired by lib/sidebarCollapse.ts.
  */
 import BrandWordmark from "./BrandWordmark.astro";
 import Icon from "./Icon.astro";
@@ -18,12 +19,12 @@ interface Props {
 const { navSections } = Astro.props;
 ---
 
-<aside class="portal-sidebar hidden lg:flex lg:flex-col w-60 shrink-0 border-r">
+<aside class="portal-sidebar hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-dvh w-60 shrink-0 border-r">
   <div class="sidebar-head px-4 py-4 flex items-center gap-2">
     <span class="sidebar-hide-collapsed"><BrandWordmark /></span>
     <button
       type="button"
-      class="btn btn-ghost ml-auto px-2"
+      class="btn btn-ghost tds-icon-btn ml-auto"
       data-sidebar-toggle
       aria-controls="panel-nav"
       aria-expanded="true"

@@ -40,7 +40,7 @@ const { sections } = Astro.props;
         {section.label ? <p class="nav-group-label">{section.label}</p> : null}
         {section.items.map((item) => (
           <a
-            class:list={["nav-item", "px-3 py-2", item.active && "nav-item--active"]}
+            class:list={["nav-item", "px-3 py-1.5", item.active && "nav-item--active"]}
             href={item.href}
             data-nav={item.id}
             data-tip={item.external ? `${item.label} (neuer Tab)` : item.label}
