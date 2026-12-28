@@ -87,12 +87,15 @@ so a new extension is colour-coded without a contract change.
 - The last grant is cached in localStorage (`<prefix>_reveal`) and applied by `NavList`'s inline script before first
   paint.
 - A nav group whose rows are all hidden drops its heading (`:has()`).
+- **Group headings fold their rows** (`lib/navGroups.ts`, tested; per device in localStorage). A closed group keeps
+  the row of the current page, and the collapsed icon rail ignores the state because it shows no headings.
 - Hiding is never a permission check; the API gates every route.
 
 ## Collapsed rail and drawer
 
 - **`lib/sidebarCollapse.ts`** persists collapse to localStorage (per device), suppresses the width transition on
-  restore, labels the action, and no-ops without a rail or storage.
+  restore, labels the action, and no-ops without a rail or storage. The toggle sits half outside the rail's edge
+  (`.sidebar-expand`), so the rail must never clip its overflow.
 - **The drawer traps focus, returns it, and closes on navigation** (on the link click, since ClientRouter starts
   preparing while the old drawer is live). The focusable list is recomputed per keystroke; **Escape returns early
   unless the drawer is open** (it once released a `<dialog>`'s scroll lock).

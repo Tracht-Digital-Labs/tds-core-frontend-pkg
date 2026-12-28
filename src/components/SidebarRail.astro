@@ -4,7 +4,8 @@
  * panel from tds-shared's app.css: it re-maps --color-ink/-muted/-line/-soft/
  * -card and --nav-hue within the panel, so every child reads light in BOTH
  * themes. It sticks at viewport height and scrolls its own list, so the
- * navigation stays reachable on a long page. The collapse toggle is wired by lib/sidebarCollapse.ts.
+ * navigation stays reachable on a long page. The collapse toggle juts out over
+ * the edge, so the rail itself must not clip; it is wired by lib/sidebarCollapse.ts.
  */
 import BrandWordmark from "./BrandWordmark.astro";
 import Icon from "./Icon.astro";
@@ -22,18 +23,19 @@ const { navSections } = Astro.props;
 <aside class="portal-sidebar hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-dvh w-60 shrink-0 border-r">
   <div class="sidebar-head px-4 py-4 flex items-center gap-2">
     <span class="sidebar-hide-collapsed"><BrandWordmark /></span>
-    <button
-      type="button"
-      class="btn btn-ghost tds-icon-btn ml-auto"
-      data-sidebar-toggle
-      aria-controls="panel-nav"
-      aria-expanded="true"
-      aria-label="Navigation einklappen"
-    >
-      <span data-expanded-icon><Icon name="chevrons-left" /></span>
-      <span data-collapsed-icon hidden><Icon name="chevrons-right" /></span>
-    </button>
   </div>
+  <!-- Half outside, on the edge it moves. -->
+  <button
+    type="button"
+    class="btn sidebar-expand"
+    data-sidebar-toggle
+    aria-controls="panel-nav"
+    aria-expanded="true"
+    aria-label="Navigation einklappen"
+  >
+    <span data-expanded-icon><Icon name="chevrons-left" /></span>
+    <span data-collapsed-icon hidden><Icon name="chevrons-right" /></span>
+  </button>
   <div id="panel-nav" class="flex-1 overflow-y-auto">
     <NavList sections={navSections} />
   </div>
@@ -48,3 +50,19 @@ const { navSections } = Astro.props;
     </span>
   </div>
 </aside>
+
+<style>
+  /* Centred on the rail's edge, level with the top bar. The colours come from tds-shared (navigation.css). */
+  .portal-sidebar .sidebar-expand {
+    position: absolute;
+    top: 1.125rem;
+    right: -1rem;
+    width: 2rem;
+    height: 2rem;
+    min-height: 0;
+    padding: 0;
+    justify-content: center;
+    border-radius: 999px;
+    box-shadow: var(--tds-shadow-sm);
+  }
+</style>
