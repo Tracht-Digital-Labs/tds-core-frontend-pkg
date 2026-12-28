@@ -5,6 +5,7 @@
 import Layout from "../layouts/Layout.astro";
 import CorsSettings from "../components/CorsSettings.tsx";
 import MailSettings from "../components/MailSettings.tsx";
+import MailTemplateSettings from "../components/MailTemplateSettings.tsx";
 import StripeSettings from "../components/StripeSettings.tsx";
 import SitemapSettings from "../components/SitemapSettings.tsx";
 import { settings } from "virtual:frontend-settings";
@@ -74,6 +75,14 @@ const groups = groupSections(settingsSections(settings).map((section) => ({ ...s
           <section class="tds-settings-section" data-settings-idle id="settings-mail" data-settings="mail" data-reveal-for="platform-admin" hidden>
             <h2 class="tds-settings-section__title">{baseLabel("mail")}</h2>
             <MailSettings client:load />
+          </section>
+        ) : null
+      }
+      {
+        showAdminSettings ? (
+          <section class="tds-settings-section" data-settings-idle id="settings-mail-templates" data-settings="mail-templates" data-reveal-for="platform-admin" hidden>
+            <h2 class="tds-settings-section__title">{baseLabel("mail-templates")}</h2>
+            <MailTemplateSettings client:visible />
           </section>
         ) : null
       }

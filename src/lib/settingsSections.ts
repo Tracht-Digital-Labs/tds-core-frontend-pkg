@@ -24,6 +24,7 @@ export const BASE_SETTINGS: readonly SettingsSectionInfo[] =
   FRONTEND_TARGET === "admin"
     ? [
         { id: "mail", label: "E-Mail (SMTP)" },
+        { id: "mail-templates", label: "E-Mail-Vorlagen" },
         { id: "stripe", label: "Zahlungen (Stripe)" },
         { id: "cors", label: "CORS / Freigegebene Origins" },
         { id: "sitemap", label: "Suchmaschinen (Sitemap)" },
@@ -57,6 +58,7 @@ type GroupId = (typeof GROUPS)[number]["id"];
  */
 const GROUP_OF: Readonly<Record<string, GroupId>> = {
   mail: "communication",
+  "mail-templates": "communication",
   "support-tickets": "communication",
   "live-chat-cta": "communication",
   "blog-cms": "content",
