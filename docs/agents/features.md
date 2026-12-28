@@ -113,6 +113,15 @@ platform admin (no memberships) doesn't see it; by URL they get a company picker
 - Operational order per company: enable **Firmenadmins zulassen**, then promote the first company admin (see
   `tds-auth-api/RUNBOOK.md`).
 
+## E-Mail-Vorlagen (`components/MailTemplateSettings.tsx`, admin product only)
+
+The wording of every automatic mail plus the logo and footer around all of them (`/admin/mail/templates`,
+`/admin/mail/frame`). The list comes from the API: a module adds a mail there, never here.
+
+- **The preview is rendered by the API** and shown in an iframe with an empty `sandbox`. Don't rebuild the markup here.
+- "Standardtext einsetzen" only fills the form. Saving the default text is what undoes a change.
+- A refusal (missing ticket number, unknown placeholder) is shown in flow with the API's own reason.
+
 ## E-Mail (SMTP) settings (`components/MailSettings.tsx`, admin product only)
 
 - **Reads two endpoints:** `GET /admin/settings/mail` (stored, edited here) and `GET /admin/mail` (what actually
