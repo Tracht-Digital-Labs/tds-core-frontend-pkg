@@ -215,26 +215,28 @@ function TemplateForm({
               <input className="field-boxed" {...field("button")} maxLength={60} required />
             </label>
           ) : null}
-          <div>
-            <p className="text-sm font-semibold">Platzhalter</p>
-            <p className="marginalia">Ein Klick fügt den Platzhalter in das zuletzt benutzte Feld ein.</p>
-            <ul className="tds-stack tds-stack--tight">
-              {template.placeholders.map((p) => (
-                <li key={p.name} className="text-sm">
-                  <button type="button" className="chip" aria-label={`${p.label} einfügen`} onClick={() => insert(p.name)}>
-                    <code>{`{{${p.name}}}`}</code>
-                  </button>{" "}
-                  {p.label}
-                  {p.required_in ? ` (muss im ${p.required_in === "subject" ? "Betreff" : "Text"} bleiben)` : ""}
-                </li>
-              ))}
-            </ul>
-          </div>
+          {template.placeholders.length > 0 ? (
+            <div>
+              <p className="text-sm font-semibold">Platzhalter</p>
+              <p className="marginalia">Ein Klick fügt den Platzhalter in das zuletzt benutzte Feld ein.</p>
+              <ul className="tds-stack tds-stack--tight">
+                {template.placeholders.map((p) => (
+                  <li key={p.name} className="text-sm">
+                    <button type="button" className="chip" aria-label={`${p.label} einfügen`} onClick={() => insert(p.name)}>
+                      <code>{`{{${p.name}}}`}</code>
+                    </button>{" "}
+                    {p.label}
+                    {p.required_in ? ` (muss im ${p.required_in === "subject" ? "Betreff" : "Text"} bleiben)` : ""}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           <p className="marginalia">
             Eine Leerzeile beginnt einen Absatz, <code>{"> "}</code> am Zeilenanfang setzt einen Kasten,{" "}
             <code>**fett**</code> und <code>[Text](https://…)</code> gehen auch.
-            {template.defaults.button ? <> <code>{"{{button}}"}</code> in einer eigenen Zeile setzt den Knopf.</> : null} Eine Zeile,
-            deren Platzhalter alle leer sind, entfällt.
+            {template.defaults.button ? <> <code>{"{{button}}"}</code> in einer eigenen Zeile setzt den Knopf.</> : null}{" "}
+            {template.placeholders.length > 0 ? "Eine Zeile, deren Platzhalter alle leer sind, entfällt." : null}
           </p>
         </div>
         <Preview url={`${url}/preview`} texts={texts} frame={frame} />
