@@ -245,9 +245,14 @@ const mainTransition = { forwards: pageSwap, backwards: pageSwap };
           // below this one, not here.
           import { initSidebarCollapse } from "../lib/sidebarCollapse";
           import { initNavDrawer } from "../lib/navDrawer";
+          import { initNavGroups } from "../lib/navGroups";
           import { revealNav } from "../lib/revealNav";
 
+          // Before the new page paints, or its closed groups would flash open.
+          document.addEventListener("astro:after-swap", initNavGroups);
+
           document.addEventListener("astro:page-load", () => {
+            initNavGroups();
             initNavDrawer();
             initSidebarCollapse();
             // Nav rows that depend on the principal (currently just "Meine

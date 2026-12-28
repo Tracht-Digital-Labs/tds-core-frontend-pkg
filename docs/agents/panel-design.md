@@ -87,6 +87,8 @@ so a new extension is colour-coded without a contract change.
 - The last grant is cached in localStorage (`<prefix>_reveal`) and applied by `NavList`'s inline script before first
   paint.
 - A nav group whose rows are all hidden drops its heading (`:has()`).
+- **Group headings fold their rows** (`lib/navGroups.ts`, tested; per device in localStorage). A closed group keeps
+  the row of the current page, and the collapsed icon rail ignores the state because it shows no headings.
 - Hiding is never a permission check; the API gates every route.
 
 ## Collapsed rail and drawer

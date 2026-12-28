@@ -15,6 +15,7 @@
  * normalisation in lib/navModel.ts's `isActivePath`, colour in lib/panelHues.ts.
  */
 import Icon from "./Icon.astro";
+import { NAV_GROUPS_KEY } from "../lib/navGroups";
 import { REVEAL_CACHE_KEY } from "../lib/revealNav";
 
 // The model types live with the code that builds them (lib/navModel.ts);
@@ -37,7 +38,12 @@ const { sections } = Astro.props;
         data-nav-group={section.key}
         style={section.hue ? `--nav-hue: ${section.hue}` : undefined}
       >
-        {section.label ? <p class="nav-group-label">{section.label}</p> : null}
+        {section.label ? (
+          <button type="button" class="nav-group-label nav-group-toggle" data-nav-group-toggle aria-expanded="true">
+            <span>{section.label}</span>
+            <Icon name="chevron-down" />
+          </button>
+        ) : null}
         {section.items.map((item) => (
           <a
             class:list={["nav-item", "px-3 py-1.5", item.active && "nav-item--active"]}
@@ -63,11 +69,21 @@ const { sections } = Astro.props;
       </div>
     ))
   }
-  {/* Paints the rows the last /me granted before the first frame; revealNav
-      then applies the live answer both ways. Mirrors applyReveal for this
+  {/* Before the first frame: folds the groups the user closed (lib/navGroups.ts)
+      and paints the rows the last /me granted; revealNav then applies the live
+      answer both ways. Mirrors applyReveal for this
       nav only — keep the two in step. */}
-  <script is:inline define:vars={{ key: REVEAL_CACHE_KEY }}>
+  <script is:inline define:vars={{ key: REVEAL_CACHE_KEY, groupsKey: NAV_GROUPS_KEY }}>
     (function () {
+      try {
+        var shut = JSON.parse(localStorage.getItem(groupsKey) || "[]");
+        var groups = document.currentScript.parentElement.querySelectorAll("[data-nav-group]");
+        for (var j = 0; j < groups.length; j++) {
+          if (shut.indexOf(groups[j].getAttribute("data-nav-group")) === -1) continue;
+          groups[j].setAttribute("data-nav-closed", "");
+          groups[j].querySelector("[data-nav-group-toggle]").setAttribute("aria-expanded", "false");
+        }
+      } catch (e) {}
       try {
         var g = JSON.parse(localStorage.getItem(key) || "null");
         var nav = document.currentScript && document.currentScript.parentElement;
@@ -86,5 +102,46 @@ const { sections } = Astro.props;
   /* A section whose every row is gated away keeps no orphaned heading. */
   .nav-group:not(:has(> .nav-item:not([hidden]))) {
     display: none;
+  }
+
+  .nav-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0.25rem 0.75rem;
+    border: 0;
+    border-radius: var(--tds-radius-control, 0.5rem);
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .nav-group-toggle:hover {
+    color: var(--color-ink);
+  }
+  .nav-group-toggle :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    transition: transform 0.15s ease;
+  }
+  .nav-group[data-nav-closed] .nav-group-toggle :global(svg) {
+    transform: rotate(-90deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-group-toggle :global(svg) {
+      transition: none;
+    }
+  }
+
+  /* A closed group keeps the row of the current page. The icon strip shows no
+     headings, so there every row stays reachable. */
+  .nav-group[data-nav-closed] > .nav-item:not(.nav-item--active) {
+    display: none;
+  }
+  :global(.portal-sidebar.collapsed) .nav-group[data-nav-closed] > .nav-item:not([hidden]) {
+    display: flex;
   }
 </style>

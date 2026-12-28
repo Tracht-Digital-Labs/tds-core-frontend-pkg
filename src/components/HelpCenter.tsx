@@ -8,7 +8,7 @@ import { API_BASE, frontendFetch } from "../lib/auth";
  * been given. No API reference — that is the admin frontend's wiki.
  *
  * The content is the `live_chat_faq` / `live_chat_doc` rows maintained under
- * *Wiki-Inhalte* in the admin frontend, read through the public `/help/*`
+ * *Wiki* in the admin frontend, read through the public `/help/*`
  * routes. One source, two surfaces: the same entries appear in the floating
  * support widget. There is deliberately no second, code-side FAQ list — there
  * used to be one (`src/content/faq.ts`) that had to be hand-synced with the
