@@ -66,8 +66,11 @@ so a new extension is colour-coded without a contract change.
   `<dialog>` under a `display: none` ancestor never renders. Entries are every nav row plus every settings section
   (`lib/settingsSections.ts`, the one list of section titles); visibility uses `isGranted` + `cachedGrant()` from
   `revealNav.ts`. Results are real links, so Enter goes through the ClientRouter.
-- **Settings index** on `/einstellungen`: a sticky column from `xl`, a wrapped link row below. Each `<li>` carries
-  its section's reveal attributes; scroll-spy sets `aria-current`; `markSections()` adds "offen" to open sections.
+- **Settings show one section at a time.** `/einstellungen` has a grouped index (`groupSections`), as a sticky
+  column from `xl` and as a select above the section below that. The address decides (`#settings-<id>`), so links
+  from the wizard and the quick search keep working; without a hash the first visible section opens. Sections that
+  are not chosen carry `data-settings-idle`. Each index entry carries its section's reveal attributes;
+  `markSections()` adds "offen" to open sections.
 - **Mobile header** shows the active nav row's label (`activeLabel`), falling back to the page title. Below 40rem
   the wordmark yields to it (the drawer still has the wordmark).
 - These styles live in `src/styles/global.css` (tokens only): one consumer, so not promoted to tds-shared.

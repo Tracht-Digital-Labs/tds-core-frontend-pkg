@@ -40,6 +40,71 @@ export function settingsSections(
   ];
 }
 
+/** The index's headings, in display order. */
+const GROUPS = [
+  { id: "communication", label: "Kommunikation" },
+  { id: "content", label: "Website und Inhalte" },
+  { id: "sales", label: "Verkauf und Abrechnung" },
+  { id: "platform", label: "Technik und Zugänge" },
+  { id: "other", label: "Weitere" },
+] as const;
+
+type GroupId = (typeof GROUPS)[number]["id"];
+
+/**
+ * Which heading a section stands under. A section nobody assigned lands under
+ * "Weitere", so a new extension shows up without a change here.
+ */
+const GROUP_OF: Readonly<Record<string, GroupId>> = {
+  mail: "communication",
+  "support-tickets": "communication",
+  "live-chat-cta": "communication",
+  "blog-cms": "content",
+  "website-cms": "content",
+  opensource: "content",
+  tools: "content",
+  cards: "content",
+  sitemap: "content",
+  stripe: "sales",
+  billing: "sales",
+  lexware: "sales",
+  shop: "sales",
+  referrals: "sales",
+  cors: "platform",
+  analytics: "platform",
+  ai: "platform",
+};
+
+export interface SettingsGroup<T extends SettingsSectionInfo> {
+  id: GroupId;
+  label: string;
+  sections: T[];
+}
+
+/** The sections under their headings; a heading without sections is left out. */
+export function groupSections<T extends SettingsSectionInfo>(sections: readonly T[]): SettingsGroup<T>[] {
+  return GROUPS.map((group) => ({
+    ...group,
+    sections: sections.filter((s) => (Object.hasOwn(GROUP_OF, s.id) ? GROUP_OF[s.id] : "other") === group.id),
+  })).filter((group) => group.sections.length > 0);
+}
+
+/** `#settings-<id>` → `<id>`, or null for any other hash. */
+export function sectionFromHash(hash: string): string | null {
+  return /^#settings-([a-z0-9-]+)$/.exec(hash)?.[1] ?? null;
+}
+
+/**
+ * The one section to show: the one the address names if this account may see
+ * it, else the one already open, else the first.
+ */
+export function activeSection(hash: string, visible: readonly string[], current: string | null): string | null {
+  const wanted = sectionFromHash(hash);
+  if (wanted !== null && visible.includes(wanted)) return wanted;
+  if (current !== null && visible.includes(current)) return current;
+  return visible[0] ?? null;
+}
+
 /**
  * The reveal attributes a section (and anything pointing at it) carries: a
  * section without `permission` is platform-admin only.
