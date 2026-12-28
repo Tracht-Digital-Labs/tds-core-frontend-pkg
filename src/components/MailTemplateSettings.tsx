@@ -29,6 +29,8 @@ interface Template {
 interface Frame {
   logo_url: string;
   footer: string;
+  /** Missing from an API older than the panel; the field is hidden then. */
+  footer_en?: string;
 }
 
 interface Payload {
@@ -359,6 +361,19 @@ function FrameForm({ frame, defaults, onSaved }: { frame: Frame; defaults: Frame
           onChange={(e) => setDraft({ ...draft, footer: e.target.value })}
         />
       </label>
+      {draft.footer_en !== undefined ? (
+        <label className="block">
+          <span className="text-sm font-semibold">Fußzeile der englischen E-Mails</span>
+          <textarea
+            className="field-boxed"
+            rows={3}
+            maxLength={1000}
+            value={draft.footer_en}
+            placeholder={defaults.footer_en}
+            onChange={(e) => setDraft({ ...draft, footer_en: e.target.value })}
+          />
+        </label>
+      ) : null}
       <div className="tds-toolbar">
         <button type="submit" className="btn btn-primary" disabled={busy}>
           {busy ? <Spinner size="sm" /> : "Speichern"}

@@ -14,7 +14,7 @@ const template = {
   changed: true,
   placeholders: [{ name: "name", label: "Name des Absenders", sample: "Erika", required_in: null }],
 };
-const frame = { logo_url: "", footer: "Fuß" };
+const frame = { logo_url: "", footer: "Fuß", footer_en: "Footer" };
 
 let calls: { url: string; method: string; body: unknown }[];
 let answers: Record<string, () => Response>;
@@ -97,11 +97,11 @@ describe("MailTemplateSettings", () => {
   });
 
   it("saves logo and footer on their own route", async () => {
-    answers.PUT = () => json({ logo_url: "https://example.de/l.png", footer: "Fuß" });
+    answers.PUT = () => json({ logo_url: "https://example.de/l.png", footer: "Fuß", footer_en: "Footer" });
     render(<MailTemplateSettings />);
     await userEvent.type(await screen.findByLabelText("Adresse eines eigenen Logos"), "https://example.de/l.png");
     await userEvent.click(screen.getByRole("button", { name: "Speichern" }));
-    await waitFor(() => expect(puts()[0]).toMatchObject({ body: { logo_url: "https://example.de/l.png", footer: "Fuß" } }));
+    await waitFor(() => expect(puts()[0]).toMatchObject({ body: { logo_url: "https://example.de/l.png", footer: "Fuß", footer_en: "Footer" } }));
     expect(puts()[0]?.url.endsWith("/admin/mail/frame")).toBe(true);
   });
 });
