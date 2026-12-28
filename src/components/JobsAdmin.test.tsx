@@ -77,6 +77,13 @@ describe("JobsAdmin", () => {
     expect(await within(form).findByText("Die Adresse muss mit https:// beginnen.")).toBeTruthy();
   });
 
+  it("switches off a one-time job that is still to come", async () => {
+    const calls = mockApi(list([{ ...own, schedule: "" }]));
+    render(<JobsAdmin />);
+    await userEvent.click(await screen.findByRole("button", { name: "Sicherung: Ausschalten" }));
+    await waitFor(() => expect(calls.find((c) => c.method === "PUT")?.body).toMatchObject({ schedule: "", enabled: false }));
+  });
+
   it("asks for a new date before a finished one-time job runs again", async () => {
     const calls = mockApi(list([{ ...own, schedule: "", enabled: false, nextRun: null }]));
     render(<JobsAdmin />);
