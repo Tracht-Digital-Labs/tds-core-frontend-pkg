@@ -141,3 +141,12 @@ request per page load (5-second window, because module state survives ClientRout
 `SetupWizard` (the page), `SetupBanner` (line above every page plus the count on the nav row) and
 the markers in `/einstellungen`. Settings sections carry `id="settings-<id>"`; the page opens the one the address names, once
 revealNav has unhidden it.
+
+## Scheduled jobs (`/zeitplaene`) and page monitor (`/sichtbarkeit`)
+
+Admin product only; the backend side is in `tds-core-frontend-api/docs/agents/scheduled-jobs.md`.
+
+- `JobsAdmin.tsx`: jobs from modules can be rescheduled and switched off, never deleted; own jobs fetch a public https
+  address. A save sends `schedule: null` for a module's default, so a later change of the default still applies.
+- `lib/schedule.ts` turns the form into a cron expression and back. Entered times are Berlin time in every browser.
+- `SeoOverview.tsx`: scores and hints per site and page (SEO, GEO, AEO), sites and IndexNow keys. Saving replaces the list.

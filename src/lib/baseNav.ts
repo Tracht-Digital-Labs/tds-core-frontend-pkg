@@ -80,6 +80,10 @@ const ADMIN_ONLY: NavInput[] = [
     group: "system",
     revealFor: "platform-admin",
   },
+  // What the backend does by itself.
+  { href: "/zeitplaene", label: "Zeitpläne", id: "zeitplaene", icon: "clock", order: 4.7, group: "system", revealFor: "platform-admin" },
+  // SEO, GEO and AEO of the public sites.
+  { href: "/sichtbarkeit", label: "Sichtbarkeit", id: "sichtbarkeit", icon: "search", order: 80, group: "content", revealFor: "platform-admin" },
   // The code composed into this build and the locally installed API packages.
   // Read-only: releases and deploys stay in the repositories.
   { href: "/module", label: "Module", id: "module", icon: "package", order: 5, group: "system" },

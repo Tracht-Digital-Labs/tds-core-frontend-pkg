@@ -1,0 +1,18 @@
+---
+/** SEO, GEO and AEO state of the public pages. Admin build only in the nav; the API gates every route on `isAdmin`. */
+import Layout from "../layouts/Layout.astro";
+import SeoOverview from "../components/SeoOverview.tsx";
+---
+
+<Layout title="Sichtbarkeit">
+  <section class="tds-page">
+    <div class="tds-page__head">
+      <div>
+        <p class="tds-page__eyebrow">Content</p>
+        <h1 class="tds-page__title">Sichtbarkeit</h1>
+        <p class="tds-page__lede">Das Backend prüft die öffentlichen Seiten jeden Tag für Suchmaschinen, KI-Antworten und direkte Antworten.</p>
+      </div>
+    </div>
+    <SeoOverview client:load />
+  </section>
+</Layout>

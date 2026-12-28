@@ -1,0 +1,18 @@
+---
+/** The backend's scheduled jobs. Admin build only in the nav; the API gates every route on `isAdmin`. */
+import Layout from "../layouts/Layout.astro";
+import JobsAdmin from "../components/JobsAdmin.tsx";
+---
+
+<Layout title="Zeitpläne">
+  <section class="tds-page">
+    <div class="tds-page__head">
+      <div>
+        <p class="tds-page__eyebrow">System</p>
+        <h1 class="tds-page__title">Zeitpläne</h1>
+        <p class="tds-page__lede">Was das Backend von selbst erledigt, wann es das tut und wie es lief.</p>
+      </div>
+    </div>
+    <JobsAdmin client:load />
+  </section>
+</Layout>

@@ -5,7 +5,7 @@ const ids = (target: "admin" | "customer") => baseNav(target).map((row) => row.i
 
 describe("baseNav", () => {
   it("gives the management product every row", () => {
-    expect(ids("admin")).toEqual(["/", "users", "firma", "wiki", "einstellungen", "einrichtung", "module", "tools-site"]);
+    expect(ids("admin")).toEqual(["/", "users", "firma", "wiki", "einstellungen", "einrichtung", "zeitplaene", "sichtbarkeit", "module", "tools-site"]);
   });
 
   it("leaves the platform tools out of the portal", () => {
