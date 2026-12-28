@@ -39,7 +39,7 @@ const { sections } = Astro.props;
         style={section.hue ? `--nav-hue: ${section.hue}` : undefined}
       >
         {section.label ? (
-          <button type="button" class="nav-group-label nav-group-toggle" data-nav-group-toggle aria-expanded="true">
+          <button type="button" class="btn nav-group-label nav-group-toggle" data-nav-group-toggle aria-expanded="true">
             <span>{section.label}</span>
             <Icon name="chevron-down" />
           </button>
@@ -104,7 +104,7 @@ const { sections } = Astro.props;
     display: none;
   }
 
-  .nav-group-toggle {
+  .nav-group .nav-group-toggle {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -118,7 +118,11 @@ const { sections } = Astro.props;
     text-align: left;
     cursor: pointer;
   }
-  .nav-group-toggle:hover {
+  /* The icon strip shows no headings. */
+  :global(.portal-sidebar.collapsed) .nav-group .nav-group-toggle {
+    display: none;
+  }
+  .nav-group .nav-group-toggle:hover {
     color: var(--color-ink);
   }
   .nav-group-toggle :global(svg) {
