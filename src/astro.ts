@@ -52,6 +52,8 @@ const BASE_ROUTES: ReadonlyArray<{
   { pattern: "/einstellungen", entrypoint: `${PKG}/src/pages/einstellungen.astro` },
   // The setup wizard: unconfigured functions across the base and every module.
   { pattern: "/einrichtung", entrypoint: `${PKG}/src/pages/einrichtung.astro` },
+  { pattern: "/zeitplaene", entrypoint: `${PKG}/src/pages/zeitplaene.astro` },
+  { pattern: "/sichtbarkeit", entrypoint: `${PKG}/src/pages/sichtbarkeit.astro` },
   { pattern: "/wiki", entrypoint: `${PKG}/src/pages/wiki.astro` },
   // Astro treats an injected route whose pattern is exactly "/404" as THE 404
   // route (it matches on the route string), so the products need no `src/` of

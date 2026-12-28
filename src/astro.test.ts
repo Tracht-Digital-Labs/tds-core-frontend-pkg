@@ -48,7 +48,7 @@ describe("integration envelope", () => {
 });
 
 describe("injected routes", () => {
-  it("injects the eight base pages plus the two error pages", () => {
+  it("injects the ten base pages plus the two error pages", () => {
     expect(injectedRoutes().map((r) => r.pattern).sort()).toEqual([
       "/",
       // Astro matches its 404 handling on this exact route string, so injecting
@@ -63,8 +63,10 @@ describe("injected routes", () => {
       "/module",
       // Reached from the profile menu, deliberately not from the nav.
       "/profil",
+      "/sichtbarkeit",
       "/users",
       "/wiki",
+      "/zeitplaene",
     ]);
   });
 
@@ -118,7 +120,7 @@ describe("injected routes", () => {
     // The inventory step needs `config.root` + `updateConfig`; the routes must
     // not depend on it. A guard placed before the loop would take the whole
     // base panel down in any context that supplies a partial hook argument.
-    expect(injectedRoutes().length).toBe(10);
+    expect(injectedRoutes().length).toBe(12);
   });
 });
 
